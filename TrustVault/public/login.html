@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustVault — Sign In</title>
+  <link rel="stylesheet" href="/css/vault.css" />
+</head>
+<body>
+  <div class="vault-backdrop" aria-hidden="true">
+    <div class="vault-grid"></div>
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <main class="auth-viewport">
+    <div class="auth-container">
+      <div class="auth-card" id="authCard">
+        <div class="auth-header">
+          <a href="/" class="auth-emblem" title="Back to TrustVault Overview">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+              <rect x="9.5" y="10.5" width="5" height="4.5" rx="1" />
+              <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5" />
+            </svg>
+          </a>
+          <h1>Unlock Your Vault</h1>
+          <p>Sign in to manage protected files, shares, and audit logs</p>
+        </div>
+
+        <div id="authAlert" class="alert-banner" role="alert"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email Address</label>
+            <input
+              class="form-input"
+              id="email"
+              type="email"
+              name="email"
+              placeholder="name@company.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="password">Password</label>
+            <div class="input-wrap">
+              <input
+                class="form-input input-with-toggle"
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Enter your vault password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                aria-label="Toggle password visibility"
+                data-toggle-target="password"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%; margin-top: 8px;">
+            <span class="btn-label">Sign In to TrustVault</span>
+          </button>
+        </form>
+
+        <div class="auth-summary-box">
+          <strong>What is TrustVault?</strong>
+          <ul>
+            <li>Store files up to 10 MB with automatic SHA-256 fingerprints</li>
+            <li>Share with View-Only or View &amp; Download permissions</li>
+            <li>Verify every event in an immutable hash-chained audit log</li>
+          </ul>
+        </div>
+
+        <div class="auth-footer">
+          Don't have a vault yet?
+          <a href="/register.html">Create account</a> ·
+          <a href="/">Project overview</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/auth.js"></script>
+</body>
+</html>

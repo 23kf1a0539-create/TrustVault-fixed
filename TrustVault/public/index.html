@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustVault — Zero-Trust Digital Content Protection</title>
+  <link rel="stylesheet" href="/css/vault.css" />
+</head>
+<body>
+  <div class="vault-backdrop" aria-hidden="true">
+    <div class="vault-grid"></div>
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="landing-shell">
+    <header class="landing-nav">
+      <a href="/" class="brand-mark">
+        <span class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+            <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+            <rect x="9.5" y="10.5" width="5" height="4.5" rx="1" />
+            <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5" />
+          </svg>
+        </span>
+        <span>TrustVault</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="/login.html" class="btn btn-secondary">Sign In</a>
+        <a href="/register.html" class="btn btn-primary">Create Vault</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <div class="hero-copy">
+          <div class="hero-eyebrow">
+            <span class="live-dot"></span>
+            Tamper-Evident Vault · SHA-256 Verified
+          </div>
+
+          <h1 class="hero-title">
+            Protect, Share &amp; Audit Digital Assets with <span>Cryptographic Proof</span>.
+          </h1>
+
+          <p class="hero-subtitle">
+            TrustVault is a full-stack secure file vault and content-governance platform. Upload confidential files with category &amp; sensitivity tags, share them under strict View-Only or Download policies, and verify every action in an immutable SHA-256 audit ledger.
+          </p>
+
+          <div class="hero-cta">
+            <a href="/register.html" class="btn btn-primary">
+              Launch Your Vault
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="/login.html" class="btn btn-secondary">Access Existing Vault</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-chip">
+              <strong>SHA-256</strong>
+              <span>File &amp; Ledger Hashing</span>
+            </div>
+            <div class="metric-chip">
+              <strong>View-Only</strong>
+              <span>Granular Share Guard</span>
+            </div>
+            <div class="metric-chip">
+              <strong>Immutable</strong>
+              <span>SQLite Trigger Ledger</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="vault-emblem-card">
+          <div class="orbital-vault" aria-hidden="true">
+            <div class="orbit-ring outer"></div>
+            <div class="orbit-ring middle"></div>
+            <div class="orbit-ring inner"></div>
+            <div class="vault-core">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="badge badge-emerald" style="margin-bottom: 10px;">
+            <span class="live-dot"></span>
+            Vault Engine Active
+          </div>
+          <h3 style="font-family: var(--font-display); margin-bottom: 6px;">Zero-Trust Access Envelope</h3>
+          <p style="color: var(--text-secondary); font-size: 0.88rem;">
+            Every upload, preview, share, permission change, and revocation is cryptographically chained to the previous audit record.
+          </p>
+        </div>
+      </section>
+
+      <section class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <path d="M9 15l2 2 4-4" />
+            </svg>
+          </div>
+          <h3>UUID Vault Isolation</h3>
+          <p>Files are stored under randomized UUID keys outside public paths with category, sensitivity classification, and SHA-256 fingerprint verification.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+          </div>
+          <h3>Granular Share Governance</h3>
+          <p>Grant recipients View-Only inline preview or View &amp; Download privileges, attach sharing notes, update permissions, or revoke access anytime.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="16" rx="2" />
+              <path d="M7 8h10M7 12h6M7 16h8" />
+            </svg>
+          </div>
+          <h3>Hash-Chained Audit Ledger</h3>
+          <p>SQLite triggers forbid updates or deletes on audit records, while real-time SHA-256 verification proves full ledger integrity.</p>
+        </article>
+      </section>
+
+      <!-- HOW IT WORKS -->
+      <section class="landing-section">
+        <div class="section-heading">
+          <h2>How TrustVault Works</h2>
+          <p>Four clear stages from asset ingestion to cryptographic verification.</p>
+        </div>
+
+        <div class="workflow-grid">
+          <div class="workflow-step">
+            <span class="step-number">01</span>
+            <h3>Create Identity</h3>
+            <p>Register with your name, organization, and department. Passwords are salted &amp; hashed with bcrypt (cost 10).</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-number">02</span>
+            <h3>Classify &amp; Seal</h3>
+            <p>Upload files up to 10 MB with Category, Sensitivity level, and Description. TrustVault assigns a UUID &amp; SHA-256 hash.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-number">03</span>
+            <h3>Govern Sharing</h3>
+            <p>Share with registered users as <strong>View Only</strong> (downloads blocked with HTTP 403) or <strong>View &amp; Download</strong>.</p>
+          </div>
+
+          <div class="workflow-step">
+            <span class="step-number">04</span>
+            <h3>Audit &amp; Verify</h3>
+            <p>Inspect every login, upload, preview, share, and deletion in the immutable ledger and run one-click hash verification.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERMISSION MODEL -->
+      <section class="landing-section">
+        <div class="section-heading">
+          <h2>Role &amp; Access Permission Matrix</h2>
+          <p>Understand exactly what each role can do inside TrustVault.</p>
+        </div>
+
+        <div class="matrix-table-wrap">
+          <table class="matrix-table">
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>Vault Owner</th>
+                <th>Recipient (View &amp; Download)</th>
+                <th>Recipient (View Only)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Inline File Preview (PDF, Images, Text, Media)</td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+              </tr>
+              <tr>
+                <td>Download Original File</td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+                <td><span class="badge badge-crimson">Blocked (HTTP 403)</span></td>
+              </tr>
+              <tr>
+                <td>Share, Upgrade Permission, or Revoke Access</td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+                <td><span class="badge badge-slate">Owner Only</span></td>
+                <td><span class="badge badge-slate">Owner Only</span></td>
+              </tr>
+              <tr>
+                <td>Delete Asset from Vault</td>
+                <td><span class="badge badge-emerald">Allowed</span></td>
+                <td><span class="badge badge-slate">Owner Only</span></td>
+                <td><span class="badge badge-slate">Owner Only</span></td>
+              </tr>
+              <tr>
+                <td>Recorded in Hash-Chained Audit Ledger</td>
+                <td><span class="badge badge-cyan">Always Logged</span></td>
+                <td><span class="badge badge-cyan">Always Logged</span></td>
+                <td><span class="badge badge-cyan">Always Logged</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- PROJECT SPECIFICATIONS -->
+      <section class="landing-section">
+        <div class="section-heading">
+          <h2>Project Specifications &amp; Architecture</h2>
+          <p>Key technical details at a glance for developers, reviewers, and security teams.</p>
+        </div>
+
+        <div class="spec-grid">
+          <div class="spec-card">
+            <div class="spec-label">Backend Runtime</div>
+            <strong>Node.js + Express 5</strong>
+            <p>Modular REST routes for auth, vault storage, share governance, and audit verification.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-label">Database Engine</div>
+            <strong>SQLite3 (WAL Mode)</strong>
+            <p>Normalized tables for users, files, shares, and trigger-protected immutable audit_log.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-label">Integrity &amp; Auth</div>
+            <strong>SHA-256 + Bcryptjs</strong>
+            <p>Cryptographic digest per file, sequential ledger chaining, and HttpOnly session cookies.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-label">Storage Security</div>
+            <strong>UUID Disk Isolation</strong>
+            <p>Uploads are renamed with random UUIDs and resolved safely via root + path.basename.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-label">Upload Capacity</div>
+            <strong>10 MB Per Asset</strong>
+            <p>Supports PDFs, images, source code, JSON/CSV, archives, and media with live XHR progress.</p>
+          </div>
+
+          <div class="spec-card">
+            <div class="spec-label">Metadata Fields</div>
+            <strong>Category, Sensitivity &amp; Tags</strong>
+            <p>Classify files (Financial, Legal, Engineering, Confidential) with versions, tags, and searchable notes.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- DATA & FIELD EXPLANATION -->
+      <section class="landing-section">
+        <div class="section-heading">
+          <h2>Key Fields Explained (Easy Reference)</h2>
+          <p>Every field in TrustVault is designed to keep your files organized, accountable, and effortless to audit.</p>
+        </div>
+
+        <div class="field-dict-grid">
+          <div class="field-card">
+            <code>organization · department</code>
+            <h3>Team Identity</h3>
+            <p>Captured during registration so recipients know which organization and team shared an asset.</p>
+          </div>
+
+          <div class="field-card">
+            <code>category · sensitivity</code>
+            <h3>Classification Labels</h3>
+            <p>Group assets (Financial, Legal, Engineering) and mark handling posture (Standard to Restricted).</p>
+          </div>
+
+          <div class="field-card">
+            <code>version_label · tags</code>
+            <h3>Stage &amp; Search Keywords</h3>
+            <p>Track document maturity (Draft, In Review, Final, Signed) and filter quickly by comma-separated tags.</p>
+          </div>
+
+          <div class="field-card">
+            <code>description · note</code>
+            <h3>Human Context</h3>
+            <p>Attach a searchable summary to any file and a private instruction note for each share recipient.</p>
+          </div>
+
+          <div class="field-card">
+            <code>permission · expires_at</code>
+            <h3>Access Policy &amp; Expiry</h3>
+            <p>Enforce View-Only or Download rights and optionally auto-expire access after 1, 7, or 30 days.</p>
+          </div>
+
+          <div class="field-card">
+            <code>sha256 · entry_hash</code>
+            <h3>Cryptographic Proof</h3>
+            <p>Every file gets a SHA-256 fingerprint, and every action links to the previous block in the audit ledger.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- REAL-WORLD USE CASES -->
+      <section class="landing-section">
+        <div class="section-heading">
+          <h2>Built for High-Trust Workflows</h2>
+          <p>How teams use TrustVault for everyday secure collaboration.</p>
+        </div>
+
+        <div class="usecase-grid">
+          <div class="usecase-card">
+            <h3>Legal &amp; Compliance Reviews</h3>
+            <p>Share draft NDAs or contracts as <strong>View Only</strong> with a 7-day expiry so external reviewers can inspect without downloading.</p>
+          </div>
+
+          <div class="usecase-card">
+            <h3>Financial &amp; Board Reporting</h3>
+            <p>Tag quarterly statements as <strong>Financial / Restricted</strong> and prove exactly who viewed or downloaded each report.</p>
+          </div>
+
+          <div class="usecase-card">
+            <h3>Engineering &amp; Architecture</h3>
+            <p>Version technical specs (<code>v1.0</code> → <code>Final</code>), verify SHA-256 checksums, and keep a tamper-evident activity trail.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "name": "trustvault",
+  "version": "2.0.0",
+  "description": "TrustVault \u2014 Zero-Trust Digital Content Protection, Granular Sharing, and Tamper-Evident Audit Vault",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-session": "^1.19.0",
+    "multer": "^2.5.0",
+    "sqlite3": "5.1.7"
+  },
+  "allowScripts": {
+    "sqlite3@5.1.7": true
+  },
+  "overrides": {
+    "tar": "^8.0.2",
+    "node-gyp": "^13.1.0"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}

@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: trustvault
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+# Free instances erase uploads and the database on restart/redeploy.
+# To keep them: use a paid plan, add a disk mounted at /var/data,
+# and set the environment variable DATA_DIR=/var/data

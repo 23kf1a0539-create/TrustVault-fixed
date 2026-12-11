@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrustVault — Security Dashboard</title>
+  <link rel="stylesheet" href="/css/vault.css" />
+</head>
+<body>
+  <div class="vault-backdrop" aria-hidden="true">
+    <div class="vault-grid"></div>
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+
+  <div class="dashboard-shell">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a href="/dashboard.html" class="brand-mark">
+          <span class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1">
+              <path d="M12 2L4 5v6c0 5.55 3.84 10.74 8 12 4.16-1.26 8-6.45 8-12V5l-8-3z" />
+              <rect x="9.5" y="10.5" width="5" height="4.5" rx="1" />
+              <path d="M10.5 10.5V9a1.5 1.5 0 0 1 3 0v1.5" />
+            </svg>
+          </span>
+          <span>TrustVault</span>
+        </a>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Vault navigation">
+        <button class="nav-item active" data-view="vault">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+            </svg>
+            My Vault
+          </span>
+          <span class="nav-count" id="navFilesCount">0</span>
+        </button>
+
+        <button class="nav-item" data-view="shared">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            Shared With Me
+          </span>
+          <span class="nav-count" id="navSharedCount">0</span>
+        </button>
+
+        <button class="nav-item" data-view="audit">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+              <polyline points="14 2 14 8 20 8" />
+              <line x1="16" y1="13" x2="8" y2="13" />
+              <line x1="16" y1="17" x2="8" y2="17" />
+            </svg>
+            Audit Ledger
+          </span>
+          <span class="nav-count" id="navAuditCount">0</span>
+        </button>
+
+        <button class="nav-item" data-view="security">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+            Security Posture
+          </span>
+        </button>
+
+        <button class="nav-item" data-view="guide">
+          <span class="nav-item-left">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            Project Guide
+          </span>
+        </button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-pill">
+          <div class="user-avatar" id="userAvatar">TV</div>
+          <div class="user-meta">
+            <strong id="userName">Loading…</strong>
+            <span id="userEmail">verifying session</span>
+          </div>
+        </div>
+        <button class="btn btn-danger btn-sm" id="logoutBtn" style="width: 100%;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+          Lock &amp; Sign Out
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="topbar-title">
+            <h1 id="pageTitle">Vault Overview</h1>
+            <p id="welcomeSubtitle">Zero-trust digital asset protection workspace</p>
+          </div>
+        </div>
+
+        <div class="topbar-status">
+          <span class="badge badge-emerald" id="chainStatusPill">
+            <span class="live-dot"></span>
+            Ledger Verified
+          </span>
+        </div>
+      </header>
+
+      <!-- KPI GRID -->
+      <section class="kpi-grid" aria-label="Vault statistics">
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Vault Files</span>
+            <span class="kpi-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z" />
+                <polyline points="13 2 13 9 20 9" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiFiles">0</div>
+          <div class="kpi-sub">Protected with SHA-256</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Storage Protected</span>
+            <span class="kpi-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiStorage">0 B</div>
+          <div class="kpi-sub">10 MB max per asset</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Active Shares</span>
+            <span class="kpi-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiShares">0</div>
+          <div class="kpi-sub" id="kpiSharesSub">0 outgoing · 0 incoming</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-head">
+            <span>Audit Chain</span>
+            <span class="kpi-icon">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+              </svg>
+            </span>
+          </div>
+          <div class="kpi-value" id="kpiAudit">Intact</div>
+          <div class="kpi-sub" id="kpiAuditSub">0 immutable blocks</div>
+        </div>
+      </section>
+
+      <!-- VIEW 1: MY VAULT -->
+      <section class="view-section active" id="view-vault">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+              Ingest Protected Asset
+            </h2>
+            <span class="badge badge-cyan">UUID Isolated · SHA-256 Fingerprinted</span>
+          </div>
+
+          <div class="dropzone" id="dropzone">
+            <div class="dropzone-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 16V4M7 9l5-5 5 5" />
+                <path d="M20 16.5A4.5 4.5 0 0 0 18 8h-1.26A7 7 0 1 0 4 14.5" />
+              </svg>
+            </div>
+            <h3>Drag &amp; drop a file into your vault</h3>
+            <p>Or choose a document, image, archive, or source file (up to 10 MB)</p>
+
+            <div class="upload-meta-grid" onclick="event.stopPropagation()">
+              <div>
+                <label class="form-label" for="uploadCategory">Category</label>
+                <select id="uploadCategory" class="form-select">
+                  <option value="General">General</option>
+                  <option value="Confidential">Confidential</option>
+                  <option value="Financial">Financial</option>
+                  <option value="Legal">Legal</option>
+                  <option value="Engineering">Engineering</option>
+                  <option value="Personal">Personal</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="uploadSensitivity">Sensitivity Level</label>
+                <select id="uploadSensitivity" class="form-select">
+                  <option value="Standard">Standard</option>
+                  <option value="Internal">Internal</option>
+                  <option value="Confidential">Confidential</option>
+                  <option value="Restricted">Restricted</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="uploadVersion">Version / Stage</label>
+                <select id="uploadVersion" class="form-select">
+                  <option value="v1.0">v1.0</option>
+                  <option value="Draft">Draft</option>
+                  <option value="In Review">In Review</option>
+                  <option value="Final">Final</option>
+                  <option value="Signed">Signed</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label" for="uploadTags">Tags / Keywords (Optional)</label>
+                <input
+                  type="text"
+                  id="uploadTags"
+                  class="form-input"
+                  maxlength="160"
+                  placeholder="e.g., q4, audit, contract"
+                />
+              </div>
+              <div class="full-span">
+                <label class="form-label" for="uploadDescription">Asset Description / Notes (Optional)</label>
+                <input
+                  type="text"
+                  id="uploadDescription"
+                  class="form-input"
+                  maxlength="280"
+                  placeholder="Brief summary of contents, e.g., Q4 financial audit report for board review"
+                />
+              </div>
+            </div>
+
+            <input type="file" id="fileInput" hidden />
+            <div class="upload-controls">
+              <button type="button" class="btn btn-secondary" id="browseBtn">Choose File</button>
+              <button type="button" class="btn btn-primary" id="uploadBtn" disabled>
+                Upload &amp; Seal
+              </button>
+            </div>
+
+            <div id="selectedFileWrap"></div>
+
+            <div class="progress-wrap" id="uploadProgressWrap">
+              <div class="progress-track">
+                <div class="progress-fill" id="uploadProgressFill"></div>
+              </div>
+              <div class="progress-text" id="uploadProgressText">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>Stored Vault Assets</h2>
+            <div class="toolbar">
+              <div class="search-box">
+                <span class="search-icon">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                </span>
+                <input
+                  type="search"
+                  class="form-input"
+                  id="fileSearchInput"
+                  placeholder="Search files, tags, or notes…"
+                />
+              </div>
+              <select id="categoryFilter" class="form-select" style="width: auto; min-width: 135px;">
+                <option value="All">All Categories</option>
+                <option value="General">General</option>
+                <option value="Confidential">Confidential</option>
+                <option value="Financial">Financial</option>
+                <option value="Legal">Legal</option>
+                <option value="Engineering">Engineering</option>
+                <option value="Personal">Personal</option>
+              </select>
+              <select id="sensitivityFilter" class="form-select" style="width: auto; min-width: 135px;">
+                <option value="All">All Sensitivity</option>
+                <option value="Standard">Standard</option>
+                <option value="Internal">Internal</option>
+                <option value="Confidential">Confidential</option>
+                <option value="Restricted">Restricted</option>
+              </select>
+              <button type="button" class="btn btn-secondary btn-sm" id="refreshFilesBtn">Refresh</button>
+            </div>
+          </div>
+
+          <div id="fileList" class="file-list">
+            <div class="empty-state">Loading vault assets…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: SHARED WITH ME -->
+      <section class="view-section" id="view-shared">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>Files Shared With Me</h2>
+            <button type="button" class="btn btn-secondary btn-sm" id="refreshSharedBtn">Refresh</button>
+          </div>
+          <div id="sharedList" class="file-list">
+            <div class="empty-state">Loading incoming shares…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: AUDIT LEDGER -->
+      <section class="view-section" id="view-audit">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>Tamper-Evident Audit Ledger</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="verifyChainBtn">
+              Verify Hash Chain Integrity
+            </button>
+          </div>
+
+          <div class="chain-banner" id="chainBanner">
+            <div>
+              <strong id="chainBannerTitle">Cryptographic Chain Status: Checking…</strong>
+              <p id="chainBannerDesc" style="font-size: 0.82rem; color: var(--text-secondary); margin-top: 3px;">
+                Validating SHA-256 continuity from genesis block…
+              </p>
+            </div>
+            <span class="badge badge-emerald mono" id="chainHeadHash">00000000…</span>
+          </div>
+
+          <div id="auditTimeline" class="audit-timeline">
+            <div class="empty-state">Loading audit events…</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 4: SECURITY POSTURE -->
+      <section class="view-section" id="view-security">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>Identity &amp; Session Profile</h2>
+            <span class="badge badge-cyan">Authenticated Session</span>
+          </div>
+
+          <div class="profile-grid" id="profileGrid">
+            <div class="profile-field"><span>Full Name</span><strong id="profName">—</strong></div>
+            <div class="profile-field"><span>Email Address</span><strong id="profEmail">—</strong></div>
+            <div class="profile-field"><span>Organization</span><strong id="profOrg">—</strong></div>
+            <div class="profile-field"><span>Department / Team</span><strong id="profDept">—</strong></div>
+            <div class="profile-field"><span>Account Role</span><strong id="profRole">—</strong></div>
+            <div class="profile-field"><span>Vault Created</span><strong id="profCreated">—</strong></div>
+          </div>
+        </div>
+
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>Active Security Controls</h2>
+            <span class="badge badge-emerald">All Safeguards Enforced</span>
+          </div>
+
+          <div class="security-grid">
+            <div class="security-item">
+              <span class="kpi-icon">✓</span>
+              <div>
+                <h4>Bcrypt Adaptive Password Hashing</h4>
+                <p>User passphrases are salted and hashed with bcrypt (cost factor 10) before storage; plaintext credentials never touch disk.</p>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <span class="kpi-icon">✓</span>
+              <div>
+                <h4>HttpOnly &amp; SameSite Session Cookies</h4>
+                <p>Session tokens are locked with HttpOnly, SameSite=Lax, and server-side route protection on /dashboard.html and all /api routes.</p>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <span class="kpi-icon">✓</span>
+              <div>
+                <h4>UUID Storage &amp; Path-Traversal Guard</h4>
+                <p>Uploaded files are stored under randomized UUID keys and resolved strictly via path.basename inside the isolated uploads vault.</p>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <span class="kpi-icon">✓</span>
+              <div>
+                <h4>SHA-256 Content Fingerprinting</h4>
+                <p>Every asset receives a cryptographic SHA-256 digest on ingestion so owners and recipients can verify file authenticity.</p>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <span class="kpi-icon">✓</span>
+              <div>
+                <h4>Granular Share Enforcement</h4>
+                <p>View-Only shares render inline with X-Content-Type-Options: nosniff and actively block download endpoints with HTTP 403 + audit logging.</p>
+              </div>
+            </div>
+
+            <div class="security-item">
+              <span class="kpi-icon">✓</span>
+              <div>
+                <h4>Immutable SQLite Audit Triggers</h4>
+                <p>Database triggers (prevent_audit_update &amp; prevent_audit_delete) block tampering while SHA-256 hash-chaining detects any modification.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 5: PROJECT GUIDE -->
+      <section class="view-section" id="view-guide">
+        <div class="glass-panel">
+          <div class="panel-header">
+            <h2>TrustVault Project Overview &amp; Field Guide</h2>
+            <span class="badge badge-cyan">Easy Reference</span>
+          </div>
+
+          <p style="color: var(--text-secondary); margin-bottom: 20px;">
+            <strong>TrustVault</strong> is a zero-trust digital content protection workspace. It lets teams store sensitive files safely, classify them by category and sensitivity, share them with strict View-Only or Download permissions, and prove every action through a cryptographic audit ledger.
+          </p>
+
+          <div class="workflow-grid" style="margin-bottom: 24px;">
+            <div class="workflow-step">
+              <span class="step-number">01</span>
+              <h3>Upload &amp; Classify</h3>
+              <p>Attach a Category, Sensitivity level, and Description. TrustVault stores the file under a random UUID and computes its SHA-256 fingerprint.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-number">02</span>
+              <h3>Share by Policy</h3>
+              <p>Choose <strong>View Only</strong> (inline preview only, downloads blocked with HTTP 403) or <strong>View &amp; Download</strong>, plus an optional note.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-number">03</span>
+              <h3>Modify or Revoke</h3>
+              <p>Upgrade/downgrade a recipient's permission anytime or revoke access instantly in the Share modal.</p>
+            </div>
+            <div class="workflow-step">
+              <span class="step-number">04</span>
+              <h3>Verify Integrity</h3>
+              <p>Open the Audit Ledger tab and click <strong>Verify Hash Chain Integrity</strong> to confirm zero blocks have been altered.</p>
+            </div>
+          </div>
+
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Field / Feature</th>
+                  <th>Purpose</th>
+                  <th>Where It Appears</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Organization &amp; Department</strong></td>
+                  <td>Identifies your team and company when sharing assets with external or internal members.</td>
+                  <td>Registration, Sidebar Profile, Security Posture</td>
+                </tr>
+                <tr>
+                  <td><strong>Category &amp; Sensitivity</strong></td>
+                  <td>Classifies files (Financial, Legal, Engineering, Restricted) for quick filtering and governance.</td>
+                  <td>Upload Zone, File List, Shared With Me</td>
+                </tr>
+                <tr>
+                  <td><strong>Version / Stage &amp; Tags</strong></td>
+                  <td>Tracks document maturity (Draft, In Review, Final, Signed) and searchable comma-separated keywords.</td>
+                  <td>Upload Zone, Edit Metadata, File List</td>
+                </tr>
+                <tr>
+                  <td><strong>Asset Description</strong></td>
+                  <td>Human-readable summary explaining what the document contains without opening it.</td>
+                  <td>Upload Zone, File List, Search</td>
+                </tr>
+                <tr>
+                  <td><strong>Share Permission, Expiry &amp; Note</strong></td>
+                  <td>Controls View-Only vs Download, optional auto-expiry (24h, 7d, 30d), and instructions for the recipient.</td>
+                  <td>Share Modal, Shared With Me</td>
+                </tr>
+                <tr>
+                  <td><strong>SHA-256 Fingerprint</strong></td>
+                  <td>Unique 64-char cryptographic hash verifying the file has not changed since upload.</td>
+                  <td>File Row Pill (click to copy), Preview Modal</td>
+                </tr>
+                <tr>
+                  <td><strong>Hash-Chained Audit Log</strong></td>
+                  <td>Immutable record linking each action's SHA-256 hash to the previous block.</td>
+                  <td>Audit Ledger Tab</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3 style="font-family: var(--font-display); font-size: 1.05rem; margin: 24px 0 12px;">REST API Quick Reference</h3>
+          <div class="matrix-table-wrap">
+            <table class="matrix-table">
+              <thead>
+                <tr>
+                  <th>Endpoint</th>
+                  <th>Method</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>/api/register</code> · <code>/api/login</code></td>
+                  <td><span class="badge badge-cyan">POST</span></td>
+                  <td>Create identity (with org/dept) and establish HttpOnly session</td>
+                </tr>
+                <tr>
+                  <td><code>/api/files</code></td>
+                  <td><span class="badge badge-emerald">GET</span> / <span class="badge badge-cyan">POST</span></td>
+                  <td>List/search classified assets or upload a new file with SHA-256 hash</td>
+                </tr>
+                <tr>
+                  <td><code>/api/files/:id</code></td>
+                  <td><span class="badge badge-amber">PATCH</span> / <span class="badge badge-crimson">DELETE</span></td>
+                  <td>Update file classification/tags or permanently delete from vault</td>
+                </tr>
+                <tr>
+                  <td><code>/api/files/:id/share</code></td>
+                  <td><span class="badge badge-cyan">POST</span></td>
+                  <td>Share file with View-Only or Download rights, optional expiry, and note</td>
+                </tr>
+                <tr>
+                  <td><code>/api/audit</code> · <code>/api/audit/verify</code></td>
+                  <td><span class="badge badge-emerald">GET</span></td>
+                  <td>Inspect user activity timeline and verify SHA-256 chain from genesis</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- SHARE MODAL -->
+  <div class="modal-overlay" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="shareModalTitle">Share Vault Asset</h3>
+        <button type="button" class="modal-close" data-close-modal="shareModal" aria-label="Close">✕</button>
+      </div>
+
+      <p id="shareFileLabel" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;"></p>
+
+      <form id="shareForm">
+        <div class="form-group">
+          <label class="form-label" for="shareEmail">Recipient Email</label>
+          <input
+            type="email"
+            id="shareEmail"
+            class="form-input"
+            placeholder="colleague@company.com"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="sharePermission">Access Permission</label>
+          <select id="sharePermission" class="form-select">
+            <option value="view">View Only (Inline preview, downloads blocked)</option>
+            <option value="view_download">View &amp; Download (Full read access)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="shareExpiry">Access Expiry (Optional)</label>
+          <select id="shareExpiry" class="form-select">
+            <option value="">No Expiry (Active until revoked)</option>
+            <option value="1">24 Hours</option>
+            <option value="7">7 Days</option>
+            <option value="30">30 Days</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="shareNote">Note for Recipient (Optional)</label>
+          <input
+            type="text"
+            id="shareNote"
+            class="form-input"
+            maxlength="200"
+            placeholder="e.g., Please review section 3 before Friday"
+          />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="shareSubmitBtn" style="width: 100%;">
+          Grant Access
+        </button>
+      </form>
+
+      <div style="margin-top: 22px; border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+        <h4 style="font-family: var(--font-display); font-size: 0.95rem; margin-bottom: 10px;">Active Recipients</h4>
+        <div id="activeSharesList" class="share-list">
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Loading recipients…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW MODAL -->
+  <div class="modal-overlay" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <div>
+          <h3 id="previewModalTitle">Asset Preview</h3>
+          <p id="previewSubtitle" style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px;"></p>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="previewModal" aria-label="Close">✕</button>
+      </div>
+
+      <div class="preview-stage" id="previewStage">
+        <p style="color: var(--text-secondary);">Loading preview…</p>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; gap: 12px; flex-wrap: wrap;">
+        <span class="badge badge-slate mono" id="previewHashBadge">SHA-256: —</span>
+        <div id="previewActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDIT METADATA MODAL -->
+  <div class="modal-overlay" id="editMetaModal" role="dialog" aria-modal="true" aria-labelledby="editMetaTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editMetaTitle">Edit Asset Metadata</h3>
+        <button type="button" class="modal-close" data-close-modal="editMetaModal" aria-label="Close">✕</button>
+      </div>
+
+      <p id="editMetaFileLabel" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px;"></p>
+
+      <form id="editMetaForm">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label" for="editCategory">Category</label>
+            <select id="editCategory" class="form-select">
+              <option value="General">General</option>
+              <option value="Confidential">Confidential</option>
+              <option value="Financial">Financial</option>
+              <option value="Legal">Legal</option>
+              <option value="Engineering">Engineering</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editSensitivity">Sensitivity Level</label>
+            <select id="editSensitivity" class="form-select">
+              <option value="Standard">Standard</option>
+              <option value="Internal">Internal</option>
+              <option value="Confidential">Confidential</option>
+              <option value="Restricted">Restricted</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editVersion">Version / Stage</label>
+          <select id="editVersion" class="form-select">
+            <option value="v1.0">v1.0</option>
+            <option value="Draft">Draft</option>
+            <option value="In Review">In Review</option>
+            <option value="Final">Final</option>
+            <option value="Signed">Signed</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editTags">Tags / Keywords</label>
+          <input type="text" id="editTags" class="form-input" maxlength="160" placeholder="q4, audit, contract" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editDescription">Description</label>
+          <input type="text" id="editDescription" class="form-input" maxlength="280" placeholder="Short summary of this document" />
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="editMetaSubmitBtn" style="width: 100%;">
+          Save Classification
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div class="modal-overlay" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card" style="max-width: 420px;">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button type="button" class="modal-close" data-close-modal="confirmModal" aria-label="Close">✕</button>
+      </div>
+      <p id="confirmModalMessage" style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px;"></p>
+      <div style="display: flex; justify-content: flex-end; gap: 10px;">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirmCancelBtn">Cancel</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
