@@ -11,6 +11,6 @@ services:
         value: production
       - key: SESSION_SECRET
         generateValue: true
-# Free instances erase uploads and the database on restart/redeploy.
+# Free instances erase uploads, database, and sessions on restart/redeploy.
 # To keep them: use a paid plan, add a disk mounted at /var/data,
 # and set the environment variable DATA_DIR=/var/data

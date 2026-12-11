@@ -8,6 +8,8 @@ const fs = require("fs");
 const session = require("express-session");
 
 const { initializeDatabase } = require("./db");
+const SQLiteStore = require("connect-sqlite3")(session);
+const { databaseDir, uploadDir: uploadDirectory } = require("./config");
 const authRoutes = require("./routes/auth");
 const createFilesRouter = require("./routes/files");
 const createSharesRouter = require("./routes/shares");
@@ -20,8 +22,8 @@ const PORT = process.env.PORT || 3000;
 // UPLOADS DIRECTORY
 // ==========================================
 
-const { uploadDir: uploadDirectory } = require("./config");
 fs.mkdirSync(uploadDirectory, { recursive: true });
+fs.mkdirSync(databaseDir, { recursive: true });
 
 // ==========================================
 // SECURITY & PARSING MIDDLEWARE
@@ -48,6 +50,11 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(
   session({
+    store: new SQLiteStore({
+      db: "sessions.sqlite",
+      dir: databaseDir,
+      table: "sessions",
+    }),
     secret:
       process.env.SESSION_SECRET || "trustvault-local-secret-change-in-prod",
     resave: false,
